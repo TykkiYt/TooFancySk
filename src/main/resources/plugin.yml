@@ -1,5 +1,5 @@
 name: TooFancySk
-version: '1.0'
+version: '${version}'
 main: me.tykki.toofancysk.TooFancySk
 api-version: '1.21'
 authors: [ Tykki_ ]
