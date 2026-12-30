@@ -1,6 +1,5 @@
 package me.tykki.toofancysk.elements.effects.npcs;
 
-import ch.njol.skript.Skript;
 import ch.njol.skript.lang.Effect;
 import ch.njol.skript.lang.Expression;
 import ch.njol.skript.lang.SkriptParser;
@@ -9,13 +8,16 @@ import de.oliver.fancynpcs.api.FancyNpcsPlugin;
 import de.oliver.fancynpcs.api.Npc;
 import org.bukkit.event.Event;
 import org.jetbrains.annotations.NotNull;
+import org.skriptlang.skript.registration.SyntaxInfo;
+import org.skriptlang.skript.registration.SyntaxRegistry;
 
 public class EffSetNPCDisplayName extends Effect {
 
-    static {
-        Skript.registerEffect(EffSetNPCDisplayName.class,
-                "set [the] [display] name of [the] npc [named] %string% to %string%"
-        );
+    public static void register(SyntaxRegistry registry) {
+        registry.register(SyntaxRegistry.EFFECT, SyntaxInfo.builder(EffSetNPCDisplayName.class)
+                .addPatterns("set [the] [display] name of [the] npc [named] %string% to %string%")
+                .supplier(EffSetNPCDisplayName::new)
+                .build());
     }
 
     private Expression<String> targetNpcExpression;
@@ -31,7 +33,6 @@ public class EffSetNPCDisplayName extends Effect {
 
     @Override
     protected void execute(@NotNull Event event) {
-
         Npc npc = FancyNpcsPlugin.get().getNpcManager().getNpc(targetNpcExpression.getSingle(event));
         if (npc == null) return;
         npc.getData().setDisplayName(displayNameExpression.getSingle(event));

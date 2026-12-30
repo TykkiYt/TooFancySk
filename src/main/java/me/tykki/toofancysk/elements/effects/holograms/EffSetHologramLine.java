@@ -1,6 +1,5 @@
 package me.tykki.toofancysk.elements.effects.holograms;
 
-import ch.njol.skript.Skript;
 import ch.njol.skript.lang.Effect;
 import ch.njol.skript.lang.Expression;
 import ch.njol.skript.lang.SkriptParser;
@@ -9,16 +8,19 @@ import de.oliver.fancyholograms.api.data.TextHologramData;
 import de.oliver.fancyholograms.api.hologram.Hologram;
 import org.bukkit.event.Event;
 import org.jetbrains.annotations.NotNull;
+import org.skriptlang.skript.registration.SyntaxInfo;
+import org.skriptlang.skript.registration.SyntaxRegistry;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class EffSetHologramLine extends Effect {
 
-    static {
-        Skript.registerEffect(EffSetHologramLine.class,
-                "set line %number% of [hologram] %hologram% to %string%"
-        );
+    public static void register(SyntaxRegistry registry) {
+        registry.register(SyntaxRegistry.EFFECT, SyntaxInfo.builder(EffSetHologramLine.class)
+                .addPatterns("set line %number% of [hologram] %hologram% to %string%")
+                .supplier(EffSetHologramLine::new)
+                .build());
     }
 
     private Expression<Number> lineNumberExpression;

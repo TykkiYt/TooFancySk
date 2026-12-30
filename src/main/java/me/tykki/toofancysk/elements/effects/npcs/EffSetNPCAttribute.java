@@ -11,13 +11,16 @@ import de.oliver.fancynpcs.api.NpcAttribute;
 import org.bukkit.entity.EntityType;
 import org.bukkit.event.Event;
 import org.jetbrains.annotations.NotNull;
+import org.skriptlang.skript.registration.SyntaxInfo;
+import org.skriptlang.skript.registration.SyntaxRegistry;
 
 public class EffSetNPCAttribute extends Effect {
 
-    static {
-        Skript.registerEffect(EffSetNPCAttribute.class,
-                "set [the] attribute %string% of npc [named] %string% to %string%"
-        );
+    public static void register(SyntaxRegistry registry) {
+        registry.register(SyntaxRegistry.EFFECT, SyntaxInfo.builder(EffSetNPCAttribute.class)
+                .addPatterns("set [the] attribute %string% of npc [named] %string% to %string%")
+                .supplier(EffSetNPCAttribute::new)
+                .build());
     }
 
     private Expression<String> attributeExpression;

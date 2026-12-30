@@ -1,24 +1,24 @@
 package me.tykki.toofancysk.elements.effects.holograms;
 
-import ch.njol.skript.Skript;
 import ch.njol.skript.lang.Effect;
 import ch.njol.skript.lang.Expression;
 import ch.njol.skript.lang.SkriptParser;
 import ch.njol.util.Kleenean;
-import de.oliver.fancyholograms.api.FancyHologramsPlugin;
-import de.oliver.fancyholograms.api.HologramManager;
 import de.oliver.fancyholograms.api.data.TextHologramData;
 import de.oliver.fancyholograms.api.hologram.Hologram;
 import org.bukkit.event.Event;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
+import org.skriptlang.skript.registration.SyntaxInfo;
+import org.skriptlang.skript.registration.SyntaxRegistry;
 
 public class EffSetHologramScale extends Effect {
 
-    static {
-        Skript.registerEffect(EffSetHologramScale.class,
-                "set [the] scale of %hologram% to %vector%"
-        );
+    public static void register(SyntaxRegistry registry) {
+        registry.register(SyntaxRegistry.EFFECT, SyntaxInfo.builder(EffSetHologramScale.class)
+                .addPatterns("set [the] scale of %hologram% to %vector%")
+                .supplier(EffSetHologramScale::new)
+                .build());
     }
 
     private Expression<Hologram> hologramExpression;

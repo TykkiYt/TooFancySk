@@ -1,6 +1,5 @@
 package me.tykki.toofancysk.elements.effects.npcs;
 
-import ch.njol.skript.Skript;
 import ch.njol.skript.lang.Effect;
 import ch.njol.skript.lang.Expression;
 import ch.njol.skript.lang.SkriptParser;
@@ -10,13 +9,16 @@ import de.oliver.fancynpcs.api.Npc;
 import org.bukkit.Location;
 import org.bukkit.event.Event;
 import org.jetbrains.annotations.NotNull;
+import org.skriptlang.skript.registration.SyntaxInfo;
+import org.skriptlang.skript.registration.SyntaxRegistry;
 
 public class EffTeleportNPC extends Effect {
 
-    static {
-        Skript.registerEffect(EffTeleportNPC.class,
-                "teleport [the] npc [named] %string% to %location%"
-        );
+    public static void register(SyntaxRegistry registry) {
+        registry.register(SyntaxRegistry.EFFECT, SyntaxInfo.builder(EffTeleportNPC.class)
+                .addPatterns("teleport [the] npc [named] %string% to %location%")
+                .supplier(EffTeleportNPC::new)
+                .build());
     }
 
     private Expression<String> targetNpcExpression;

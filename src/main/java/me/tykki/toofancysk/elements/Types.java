@@ -14,18 +14,17 @@ import me.tykki.toofancysk.utils.Utils;
 import org.bukkit.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.skriptlang.skript.lang.converter.Converter;
 import org.skriptlang.skript.lang.converter.Converters;
 
 public class Types {
 
-    static {
-        Classes.registerClass(new ClassInfo<Hologram>(Hologram.class, "hologram")
+    public static void register() {
+        Classes.registerClass(new ClassInfo<>(Hologram.class, "hologram")
                 .user("hologram")
                 .name("Hologram")
                 .description("Represents a hologram in the FancyHolograms plugin.")
                 .defaultExpression(new EventValueExpression<>(Hologram.class))
-                .changer(new Changer<Hologram>() {
+                .changer(new Changer<>() {
                     @Override
                     public Class<?> @Nullable [] acceptChange(ChangeMode changeMode) {
                         if (changeMode == ChangeMode.DELETE || changeMode == ChangeMode.RESET) {
@@ -46,7 +45,7 @@ public class Types {
                         }
                     }
                 })
-                .parser(new Parser<Hologram>() {
+                .parser(new Parser<>() {
                     @Override
                     public boolean canParse(ParseContext context) {
                         return false;
@@ -63,15 +62,13 @@ public class Types {
                     }
                 }));
 
-        Converters.registerConverter(Hologram.class, Location.class, (Converter<Hologram, Location>) hologram -> {
+        Converters.registerConverter(Hologram.class, Location.class, hologram -> {
             if (hologram == null) return null;
-            TextHologramData data = (TextHologramData) hologram.getData();
-            return data.getLocation();
+            return hologram.getData().getLocation();
         });
 
-        Converters.registerConverter(String.class, Hologram.class, (Converter<String, Hologram>) name -> {
-            return FancyHologramsPlugin.get().getHologramManager().getHologram(name).orElse(null);
-        });
+        Converters.registerConverter(String.class, Hologram.class, name ->
+                FancyHologramsPlugin.get().getHologramManager().getHologram(name).orElse(null));
     }
 
 }

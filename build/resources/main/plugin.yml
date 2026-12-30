@@ -1,7 +1,0 @@
-name: TooFancySk
-version: '1.0'
-main: me.tykki.toofancysk.TooFancySk
-api-version: '1.21'
-authors: [ Tykki_ ]
-description: FancyNPCs & FancyHolograms Skript Integration.
-depend: [ Skript, FancyNpcs, FancyHolograms ]

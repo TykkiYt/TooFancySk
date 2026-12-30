@@ -1,23 +1,23 @@
 package me.tykki.toofancysk.elements.effects.holograms;
 
-import ch.njol.skript.Skript;
 import ch.njol.skript.lang.Effect;
 import ch.njol.skript.lang.Expression;
 import ch.njol.skript.lang.SkriptParser;
 import ch.njol.util.Kleenean;
-import de.oliver.fancyholograms.api.FancyHologramsPlugin;
-import de.oliver.fancyholograms.api.HologramManager;
 import de.oliver.fancyholograms.api.data.TextHologramData;
 import de.oliver.fancyholograms.api.hologram.Hologram;
 import org.bukkit.event.Event;
 import org.jetbrains.annotations.NotNull;
+import org.skriptlang.skript.registration.SyntaxInfo;
+import org.skriptlang.skript.registration.SyntaxRegistry;
 
 public class EffRemoveLineFromHologram extends Effect {
 
-    static {
-        Skript.registerEffect(EffRemoveLineFromHologram.class,
-                "remove line [number] %integer% from %hologram%"
-        );
+    public static void register(SyntaxRegistry registry) {
+        registry.register(SyntaxRegistry.EFFECT, SyntaxInfo.builder(EffRemoveLineFromHologram.class)
+                .addPatterns("remove line [number] %integer% from %hologram%")
+                .supplier(EffRemoveLineFromHologram::new)
+                .build());
     }
 
     private Expression<Integer> lineNumberExpression;
